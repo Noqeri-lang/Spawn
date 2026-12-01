@@ -1,0 +1,7 @@
+// SPDX-License-Identifier: Apache-2.0
+module spawn_test
+
+export function spawnSmoke(): bool {
+    let limits = ProcessLimits { arguments: 32 as usize environment: 16 as usize outputBytes: 1048576 as usize }
+    return exitSuccess(0 as i32) && argumentCountValid(4 as usize) && signalValid(15 as u8) && pipeSizeValid(65536 as usize) && processLimitsValid(limits)
+}
