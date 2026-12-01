@@ -1,0 +1,10 @@
+// SPDX-License-Identifier: Apache-2.0
+module spawn
+
+record ProcessLimits { arguments: usize environment: usize outputBytes: usize }
+
+export function exitSuccess(code: i32): bool { return code == 0 as i32 }
+export function argumentCountValid(count: usize): bool { return count <= 65536 as usize }
+export function signalValid(signal: u8): bool { return signal > 0 as u8 && signal <= 64 as u8 }
+export function pipeSizeValid(bytes: usize): bool { return bytes >= 4096 as usize && bytes <= 67108864 as usize }
+export function processLimitsValid(limits: ProcessLimits): bool { return limits.arguments > 0 as usize && limits.arguments <= 65536 as usize && limits.environment <= 65536 as usize && limits.outputBytes <= 1073741824 as usize }
